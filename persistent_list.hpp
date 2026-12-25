@@ -19,6 +19,7 @@ public:
     PersistentList& operator=(PersistentList&& other) noexcept;
     ~PersistentList();
 
+
     [[nodiscard]] PersistentList prepend(int value) const;
     [[nodiscard]] std::optional<int> head() const noexcept;
     [[nodiscard]] PersistentList tail() const noexcept;
