@@ -1,17 +1,17 @@
-cmake_minimum_required(VERSION 3.10)
-project(Practice1_ForwardList C)
+cmake_minimum_required(VERSION 3.12)
+project(Practice3_PersistentList LANGUAGES CXX)
 
-set(CMAKE_C_STANDARD 11)
-set(CMAKE_C_STANDARD_REQUIRED ON)
-
-if (MSVC)
-    add_compile_options(/W4)
+add_executable(practice3 main.cpp persistent_list.cpp persistent_list.hpp)
+set_target_properties(practice3 PROPERTIES
+    CXX_STANDARD 17
+    CXX_STANDARD_REQUIRED YES
+    CXX_EXTENSIONS NO
+)
+if(MSVC)
+    target_compile_options(practice3 PRIVATE /W4 /utf-8)
 else()
-    add_compile_options(-Wall -Wextra -pedantic)
+    target_compile_options(practice3 PRIVATE -Wall -Wextra -Wpedantic)
 endif()
 
-add_executable(practice1
-    list.h
-    list.c
-    main.c
-)
+enable_testing()
+add_test(NAME practice3_demo COMMAND practice3)
